@@ -2,7 +2,7 @@
 set -euo pipefail
 
 mkdir -p "$1"
-chown "root:$2" "$1"
+chown root:"$2" "$1"
 chmod 2750 "$1"
 
 cat <<LOGROTATE > /etc/logrotate.d/app
