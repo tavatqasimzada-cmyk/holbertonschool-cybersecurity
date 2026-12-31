@@ -8,9 +8,7 @@ if [ ! -f "$LOG_FILE" ]; then
     exit 1
 fi
 
-grep -F "Failed password" "$LOG_FILE" |
-awk '{ for (i=1; i<NF; i++) if ($i=="from") print $(i+1) }' |
+sed -nE '/Failed password/ s/.* from ([0-9.]+) .*/\1/p' "$LOG_FILE" |
 sort |
 uniq -c |
-sort -nr |
-awk '{print $1, $2}'
+sort -nr
