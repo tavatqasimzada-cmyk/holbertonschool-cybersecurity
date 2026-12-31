@@ -6,6 +6,7 @@ if [ "$#" -lt 1 ] || [ ! -f "$1" ]; then
     exit 1
 fi
 
-awk -F'"' 'NF >= 6 { agents[$(NF-1)]++ } END { for (ua in agents) if (agents[ua] < 10) print agents[ua], ua }' "$1" \
-    | sort -rn \
-    | awk '{ $1=""; sub(/^ /, ""); print }'
+awk -F'"' 'NF >= 6 { print $(NF-1) }' "$1" \
+    | sort \
+    | uniq -c \
+    | awk '$1 < 10 { $1=""; sub(/^ /, ""); print }'
