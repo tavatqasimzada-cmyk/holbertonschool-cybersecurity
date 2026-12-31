@@ -15,4 +15,4 @@ if [ ! -f "$LOG_FILE" ]; then
     exit 1
 fi
 
-grep -F "$PATTERN" "$LOG_FILE" | awk '{ ts = substr($4, 2) " " substr($5, 1, length($5)-1); print ts "," $1 }' | sort -t',' -k2,2 > "$OUT_FILE"
+grep -iF "$PATTERN" "$LOG_FILE" | awk '{ ts = substr($4, 2) " " substr($5, 1, length($5)-1); print ts "," $1 }' | sort -t',' -k2,2 > "$OUT_FILE"
