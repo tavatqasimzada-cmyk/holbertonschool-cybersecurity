@@ -12,4 +12,4 @@ grep -F "Failed password" "$LOG_FILE" \
     | awk '{ print $(NF-3) }' \
     | sort \
     | uniq -c \
-    | sort -rn
+    | sort -nr
