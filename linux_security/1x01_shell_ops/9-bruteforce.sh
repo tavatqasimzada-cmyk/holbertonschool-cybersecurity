@@ -9,16 +9,7 @@ if [ ! -f "$LOG_FILE" ]; then
 fi
 
 grep -F "Failed password" "$LOG_FILE" \
-    | awk '{
-        for (i = 1; i <= NF; i++) {
-            if ($i == "from" && (i + 1) <= NF) {
-                ip = $(i + 1)
-                gsub(/[^0-9A-Fa-f.:]/, "", ip)
-                if (ip != "") print ip
-                break
-            }
-        }
-    }' \
+    | awk '{ print $(NF-3) }' \
     | sort \
     | uniq -c \
     | sort -rn
