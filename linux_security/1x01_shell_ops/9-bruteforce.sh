@@ -9,7 +9,7 @@ if [ ! -f "$LOG_FILE" ]; then
 fi
 
 grep -F "Failed password" "$LOG_FILE" |
-awk '{ for (i=1; i<NF; i++) if ($i=="from") print $(i+1) }' |
+awk '{print $(NF-3)}' |
 sort |
 uniq -c |
 sort -nr
