@@ -1,4 +1,4 @@
-#!/usr/bin/env bash
+#!/bin/bash
 set -euo pipefail
 
 if [ "$#" -lt 1 ] || [ ! -f "$1" ]; then
