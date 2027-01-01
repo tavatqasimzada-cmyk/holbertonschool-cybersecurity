@@ -1,22 +1,11 @@
 #!/bin/bash
-
-while IFS=: read -r username password uid gid gecos home shell
+awk -F: '$3 >= 1000 {print $1, $4}' /etc/passwd | while read -r username gid
 do
-    if [ "$uid" -ge 1000 ]; then
-        for group in disk docker shadow
-        do
-            if getent group "$group" | awk -F: -v user="$username" '
-            {
-                n = split($4, members, ",")
-                for (i = 1; i <= n; i++)
-                    if (members[i] == user)
-                        found = 1
-            }
-            END { exit !found }
-            '
-            then
-                echo "$username:$group"
-            fi
-        done
-    fi
-done < /etc/passwd
+    for group in disk docker shadow
+    do
+        if getent group "$group" | awk -F: -v user="$username" -v gid="$gid" '$3 == gid || $4 ~ ("(^|,)" user "(,|$)") {found=1} END {exit !found}'
+        then
+            echo "$username:$group"
+        fi
+    done
+done
