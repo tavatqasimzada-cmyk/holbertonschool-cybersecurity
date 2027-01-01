@@ -14,7 +14,7 @@ fi
 
 if ! dpkg -s "$1" >/dev/null 2>&1; then
     apt-get update
-    apt-get install -y "$1" || exit 1
+    apt-get install -y ${1} || exit 1
 fi
 
 if [ ! -f "$2" ]; then
