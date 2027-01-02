@@ -9,12 +9,12 @@ if [ -z "$USERNAME" ]; then
 fi
 
 if [ "$EUID" -ne 0 ]; then
-    echo "Error: Run with sudo"
+    echo "Error: Run as root"
     exit 1
 fi
 
-if ! id "$USERNAME" >/dev/null 2>&1; then
-    echo "Error: User does not exist"
+if ! [[ "$USERNAME" =~ ^[a-z_][a-z0-9_-]*[$]?$ ]]; then
+    echo "Error: Invalid username"
     exit 1
 fi
 
@@ -23,9 +23,9 @@ printf '%s ALL=(root) /usr/bin/systemctl restart apache2, /usr/bin/journalctl\n'
 chmod 440 "$SUDO_FILE"
 
 if visudo -c -f "$SUDO_FILE"; then
-    echo "Sudo configuration created successfully"
+    echo "Privilege configuration created successfully"
 else
     rm -f "$SUDO_FILE"
-    echo "Invalid sudoers configuration"
+    echo "Invalid configuration"
     exit 1
 fi
