@@ -9,7 +9,7 @@ if [ -z "$USERNAME" ] || [ -z "$PUBLIC_KEY" ]; then
 fi
 
 if [ "$EUID" -ne 0 ]; then
-    echo "Error: Run with sudo"
+    echo "Error: Run as root"
     exit 1
 fi
 
